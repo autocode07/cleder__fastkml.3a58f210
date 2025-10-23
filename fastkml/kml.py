@@ -1644,11 +1644,10 @@ class Schema(_BaseObject):
     name = None
 
     def __init__(self, ns=None, id=None, name=None, fields=None):
-        if id is None:
-            raise ValueError("Id is required for schema")
         super().__init__(ns, id)
-        self.simple_fields = fields
         self.name = name
+        self._simple_fields = []
+        self.simple_fields = fields
 
     @property
     def simple_fields(self):
