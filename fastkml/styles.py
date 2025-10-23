@@ -92,11 +92,7 @@ class Style(_StyleSelector):
             raise TypeError
 
     def styles(self):
-        for style in self._styles:
-            if isinstance(style, (_ColorStyle, BalloonStyle)):
-                yield style
-            else:
-                raise TypeError
+        pass
 
     def from_element(self, element):
         super().from_element(element)
