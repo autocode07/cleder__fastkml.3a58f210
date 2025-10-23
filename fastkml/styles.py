@@ -440,26 +440,6 @@ class BalloonStyle(_BaseObject):
     # <text>This is $[name], whose description is:<br/>$[description]</text>
 
     displayMode = None
-    # If <displayMode> is default, Google Earth uses the information supplied
-    # in <text> to create a balloon . If <displayMode> is hide, Google Earth
-    # does not display the balloon. In Google Earth, clicking the List View
-    # icon for a Placemark whose balloon's <displayMode> is hide causes
-    # Google Earth to fly to the Placemark.
-
-    def __init__(
-        self,
-        ns=None,
-        id=None,
-        bgColor=None,
-        textColor=None,
-        text=None,
-        displayMode=None,
-    ):
-        super().__init__(ns, id)
-        self.bgColor = bgColor
-        self.textColor = textColor
-        self.text = text
-        self.displayMode = displayMode
 
     def from_element(self, element):
         super().from_element(element)
