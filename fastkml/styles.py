@@ -133,7 +133,7 @@ class Style(_StyleSelector):
         return element
 
 
-class StyleMap(_StyleSelector):
+class StyleMap():
     """
     A <StyleMap> maps between two different Styles. Typically a
     <StyleMap> element is used to provide separate normal and highlighted
