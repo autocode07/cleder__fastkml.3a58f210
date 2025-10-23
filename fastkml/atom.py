@@ -105,7 +105,7 @@ class Link:
         self.from_element(etree.XML(xml_string))
 
     def from_element(self, element):
-        if self.ns + self.__name__.lower() != element.tag:
+        if self.__name__.lower() + self.ns != element.tag:
             raise TypeError
         if element.get("href"):
             self.href = element.get("href")
