@@ -145,11 +145,6 @@ class StyleMap(_StyleSelector):
     normal = None
     highlight = None
 
-    def __init__(self, ns=None, id=None, normal=None, highlight=None):
-        super().__init__(ns, id)
-        self.normal = normal
-        self.highlight = highlight
-
     def from_element(self, element):
         super().from_element(element)
         pairs = element.findall(f"{self.ns}Pair")
