@@ -1019,33 +1019,15 @@ class PhotoOverlay(_Overlay):
 
     def etree_element(self):
         element = super().etree_element()
-        if self._rotation:
-            rotation = etree.SubElement(element, f"{self.ns}rotation")
-            rotation.text = self._rotation
-        if all(
-            [self._leftFov, self._rightFov, self._bottomFov, self._topFov, self._near]
-        ):
-            ViewVolume = etree.SubElement(element, f"{self.ns}ViewVolume")
-            leftFov = etree.SubElement(ViewVolume, f"{self.ns}leftFov")
-            leftFov.text = self._leftFov
-            rightFov = etree.SubElement(ViewVolume, f"{self.ns}rightFov")
-            rightFov.text = self._rightFov
-            bottomFov = etree.SubElement(ViewVolume, f"{self.ns}bottomFov")
-            bottomFov.text = self._bottomFov
-            topFov = etree.SubElement(ViewVolume, f"{self.ns}topFov")
-            topFov.text = self._topFov
-            near = etree.SubElement(ViewVolume, f"{self.ns}near")
-            near.text = self._near
-        if all([self._tileSize, self._maxWidth, self._maxHeight, self._gridOrigin]):
-            ImagePyramid = etree.SubElement(element, f"{self.ns}ImagePyramid")
-            tileSize = etree.SubElement(ImagePyramid, f"{self.ns}tileSize")
-            tileSize.text = self._tileSize
-            maxWidth = etree.SubElement(ImagePyramid, f"{self.ns}maxWidth")
-            maxWidth.text = self._maxWidth
-            maxHeight = etree.SubElement(ImagePyramid, f"{self.ns}maxHeight")
-            maxHeight.text = self._maxHeight
-            gridOrigin = etree.SubElement(ImagePyramid, f"{self.ns}gridOrigin")
-            gridOrigin.text = self._gridOrigin
+        if self.name:
+            element.set("name", self.name)
+        for simple_field in self.simple_fields:
+            sf = etree.SubElement(element, f"{self.ns}SimpleField")
+            sf.set("type", simple_field["type"])
+            sf.set("name", simple_field["name"])
+            if simple_field.get("displayName"):
+                dn = etree.SubElement(sf, f"{self.ns}displayName")
+                dn.text = simple_field["displayName"]
         return element
 
     def from_element(self, element):
