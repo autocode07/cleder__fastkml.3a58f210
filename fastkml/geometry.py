@@ -134,13 +134,7 @@ class Geometry(_BaseObject):
                 am_element.text = self.altitude_mode
 
     def _set_extrude(self, element):
-        if self.extrude and self.altitude_mode in [
-            "relativeToGround",
-            # 'relativeToSeaFloor',
-            "absolute",
-        ]:
-            et_element = etree.SubElement(element, f"{self.ns}extrude")
-            et_element.text = "1"
+        pass
 
     def _etree_coordinates(self, coordinates):
         # clampToGround = (
