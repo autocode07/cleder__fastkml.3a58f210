@@ -43,12 +43,11 @@ class StyleUrl(_BaseObject):
         self.url = url
 
     def etree_element(self):
-        if self.url:
-            element = super().etree_element()
+        """TODO: Implement this function"""
+        element = super().etree_element()
+        if self.url is not None:
             element.text = self.url
-            return element
-        else:
-            raise ValueError("No url given for styleUrl")
+        return element
 
     def from_element(self, element):
         super().from_element(element)
