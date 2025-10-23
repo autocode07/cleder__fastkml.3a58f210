@@ -302,12 +302,10 @@ class Geometry(_BaseObject):
             # spaces. Clean up badly formatted tuples by stripping
             # space following commas.
             latlons = re.sub(r", +", ",", coordinates.text.strip()).split()
-            return [[float(c) for c in latlon.split(",")] for latlon in latlons]
-
     def _get_linear_ring(self, element):
-        # LinearRing in polygon
-        lr = element.find(f"{self.ns}LinearRing")
         if lr is not None:
+            coords = self._get_coordinates(lr)
+            return LinearRing(coords)
             coords = self._get_coordinates(lr)
             return LinearRing(coords)
 
