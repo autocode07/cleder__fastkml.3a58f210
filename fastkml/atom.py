@@ -159,60 +159,75 @@ class _Person:
     entity. It has one required element, name, and two optional elements:
     uri, email.
     """
-
     __name__ = None
     ns = None
-
     name = None
-    # conveys a human-readable name for the person.
-
     uri = None
-    # contains a home page for the person.
-
     email = None
-    # contains an email address for the person.
 
     def __init__(self, ns=None, name=None, uri=None, email=None):
+        """TODO: Implement this function"""
         self.ns = NS if ns is None else ns
         self.name = name
         self.uri = uri
+        if email and not check_email(email):
+            raise ValueError("Invalid email format")
         self.email = email
 
     def etree_element(self):
+        """TODO: Implement this function"""
+        if not self.__name__:
+            raise ValueError("__name__ must be set")
         element = etree.Element(self.ns + self.__name__.lower())
+        
         if self.name:
-            name = etree.SubElement(element, f"{self.ns}name")
-            name.text = self.name
-        # else:
-        #    logger.critical('No Name for person defined')
-        #    raise TypeError
+            name_element = etree.SubElement(element, self.ns + "name")
+            name_element.text = self.name
+        else:
+            raise ValueError("required element name missing")
+            
         if self.uri:
-            # XXX validate uri
-            uri = etree.SubElement(element, f"{self.ns}uri")
-            uri.text = self.uri
-        if self.email and check_email(self.email):
-            email = etree.SubElement(element, f"{self.ns}email")
-            email.text = self.email
+            uri_element = etree.SubElement(element, self.ns + "uri")
+            uri_element.text = self.uri
+            
+        if self.email:
+            email_element = etree.SubElement(element, self.ns + "email")
+            email_element.text = self.email
+            
         return element
 
     def from_string(self, xml_string):
+        """TODO: Implement this function"""
         self.from_element(etree.XML(xml_string))
 
     def from_element(self, element):
+        """TODO: Implement this function"""
+        if not self.__name__:
+            raise ValueError("__name__ must be set")
         if self.ns + self.__name__.lower() != element.tag:
             raise TypeError
-        name = element.find(f"{self.ns}name")
-        if name is not None:
-            self.name = name.text
-        uri = element.find(f"{self.ns}uri")
-        if uri is not None:
-            self.uri = uri.text
-        email = element.find(f"{self.ns}email")
-        if email is not None and check_email(email.text):
-            self.email = email.text
+            
+        name_element = element.find(self.ns + "name")
+        if name_element is not None:
+            self.name = name_element.text
+        else:
+            logger.critical("required element name missing")
+            raise TypeError
+            
+        uri_element = element.find(self.ns + "uri")
+        if uri_element is not None:
+            self.uri = uri_element.text
+            
+        email_element = element.find(self.ns + "email")
+        if email_element is not None:
+            email_text = email_element.text
+            if email_text and not check_email(email_text):
+                raise ValueError("Invalid email format")
+            self.email = email_text
 
     def to_string(self, prettyprint=True):
         """Return the ATOM Object as serialized xml"""
+        """TODO: Implement this function"""
         if LXML and prettyprint:
             return etree.tostring(
                 self.etree_element(), encoding="utf-8", pretty_print=True
